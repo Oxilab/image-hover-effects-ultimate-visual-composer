@@ -21,6 +21,7 @@ Every folder and file (without `vendor/`, `.git/` and images), and where to make
 | --- | --- |
 | `Admin_Ajax.php` | Every AJAX action, called by name from `data_process()`: create, clone, delete, export, import, template list add and remove, reorder items, settings, Danger zone |
 | `Data_Cleaner.php` | Danger zone and uninstall cleanup (only Flipbox rows; tables are shared) |
+| `Freemius_Fallback.php` | Stand-in Freemius object when the SDK is blocked by another plugin: every licence check false, Plugins screen notice |
 | `Docs.php` | The "How to use?" menu links (quick start, shortcode, Elementor, WPBakery, widget, all docs) |
 | `Support_Reviews.php` | Review notice (after 7 days) and its dismissal |
 | `Support_Upgrade.php` | Pro upgrade notice (free sites, after 10 days, plugin screens only) |

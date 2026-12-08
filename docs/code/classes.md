@@ -30,6 +30,17 @@ permission itself.
 opt in). Tables are never dropped: they are shared with older Oxilab plugins. The shared options stay while another
 Oxilab plugin is installed.
 
+## Classes\Freemius_Fallback
+
+Stand-in for the Freemius object when the SDK could not be loaded (see the boot sequence in [overview.md](overview.md)):
+every licence check (`can_use_premium_code()`, `is_trial()`, `is_paying()`, `is_registered()`, `is_user_admin()`)
+returns false, getters return nothing, `add_action()` / `add_filter()` do nothing, `__call()` returns false for any
+other SDK method, so no caller can hit a fatal and nothing can unlock Pro (the legacy `oxilab_flip_box_license_status`
+option is checked by the plugin itself). `is_fallback()` exists only here. `notice()` tells administrators on the
+Plugins screen that another plugin blocks the SDK and the Account, Affiliate Program and licence screens are
+unavailable; `Settings::license_state()` sets `unavailable` and the licence card says the same. Since 3.1.3
+(customer activation fatal, 2026-12-08).
+
 ## Classes\Docs, Support_Reviews, Support_Upgrade
 
 - `Docs::links()`, `nav_item()`: the "How to use?" dropdown in the plugin menu bar (`howto-menu.css`).

@@ -37,7 +37,11 @@ is one card) in the editor, styles it (General, Front, Backend, Custom CSS tabs)
 ## Boot sequence
 
 1. `index.php`: Composer autoload, Freemius init (fires `oxilab_flipbox_loaded`), Freemius `after_uninstall` →
-   `Classes\Data_Cleaner::uninstall`.
+   `Classes\Data_Cleaner::uninstall`. The SDK comes in through Composer's "files" autoload; if `fs_dynamic_init()` is
+   still missing after that (another plugin's Composer autoloader claimed the SDK's file id first and did not define
+   the functions), `index.php` requires `vendor/freemius/wordpress-sdk/start.php` itself, and if the SDK still can't
+   load (an unrelated class named `Freemius`), `wpkin_fb_v()` returns `Classes\Freemius_Fallback` (a free site, no
+   fatal; see [classes.md](classes.md)).
 2. `Oxilab_Flipbox::__construct()`: constants, activation hook (`Includes\Installation::plugin_activation_hook()`:
    tables, the five default templates in Create New, transient `oxi_flip_box_activation_redirect`), empty
    deactivation hook, `upgrader_process_complete` → `plugin_upgrade_hook()` (never matches, see

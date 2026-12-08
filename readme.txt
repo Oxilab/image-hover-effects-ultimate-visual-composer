@@ -3,9 +3,9 @@ Contributors: oxilab, richardmallick
 Donate link: https://oxilab.dev/flipbox/pricing/
 Tags: flip box, flip image, wordpress flipbox plugins, flipboxes, flipbox
 Requires at least: 4.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 3.1.2
+Stable tag: 3.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -188,6 +188,10 @@ Yes. Flipbox has its own WPBakery element. Click Add Element, search for "Flip" 
 
 
 == Changelog ==
+
+= 3.1.3 =
+*Fixed an activation error, "Call to undefined function fs_dynamic_init()", on sites where another plugin loads its own copy of the Freemius library first. Flipbox now loads its licensing library itself when needed.
+*If the licensing library can not load at all because of another plugin, Flipbox now keeps working as the free version and explains the conflict on the Plugins screen and on the Settings page, instead of stopping the site.
 
 = 3.1.2 =
 *Security: fixed a stored cross-site scripting issue in the image Alt field of some designs (Style 18, 19, 20, 22, 25 and 29), reported by Wordfence. The Alt text is now always escaped on the page and saved safely, and editor saves check the user's permission.

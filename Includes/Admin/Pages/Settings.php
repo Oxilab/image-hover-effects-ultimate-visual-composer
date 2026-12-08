@@ -128,11 +128,16 @@ class Settings {
             'can_manage'  => false,
             'affix'       => '',
             'account_url' => '',
+            'unavailable' => false,
         ];
         try {
             if ( function_exists( 'wpkin_fb_v' ) ) {
                 $fs      = wpkin_fb_v();
                 $license = $fs->_get_license();
+
+                // The SDK could not load (Classes\Freemius_Fallback): every
+                // answer below is "no", and the card says why.
+                $state['unavailable'] = $fs instanceof \OXI_FLIP_BOX_PLUGINS\Classes\Freemius_Fallback;
 
                 $state['can_manage'] = $fs->is_user_admin();
                 $state['affix']      = $fs->get_unique_affix();
@@ -235,6 +240,8 @@ class Settings {
                         esc_html_e( 'Your license has expired. Renew it to get Pro back on this site.', 'oxi-flip-box-plugin' );
                     elseif ( 'legacy' === $status ) :
                         esc_html_e( 'Pro is active on this site with a license key from an earlier version.', 'oxi-flip-box-plugin' );
+                    elseif ( $state['unavailable'] ) :
+                        esc_html_e( 'The license screen is unavailable: another plugin on this site loaded an incompatible copy of the Freemius library first. Deactivate your other plugins one at a time to find it.', 'oxi-flip-box-plugin' );
                     elseif ( ! $state['can_manage'] ) :
                         esc_html_e( 'Pro is not active on this site yet.', 'oxi-flip-box-plugin' );
                     else :
@@ -264,7 +271,7 @@ class Settings {
                         <a class="oxi-flip-set-link" href="<?php echo esc_url( $state['account_url'] ); ?>"><?php esc_html_e( 'Manage account', 'oxi-flip-box-plugin' ); ?></a>
                     <?php endif; ?>
 
-                    <?php if ( ! $state['can_manage'] && 'legacy' !== $status && 'active' !== $status ) : ?>
+                    <?php if ( ! $state['can_manage'] && ! $state['unavailable'] && 'legacy' !== $status && 'active' !== $status ) : ?>
                         <span class="oxi-flip-set-license-note"><?php esc_html_e( 'Ask a site administrator to activate the license.', 'oxi-flip-box-plugin' ); ?></span>
                     <?php endif; ?>
                 <?php

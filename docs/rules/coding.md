@@ -16,7 +16,7 @@ how a release goes out. Read [00-general.md](00-general.md) first. The code refe
 | Style data | A positional string in `oxi_div_style.css` ([00-general.md](00-general.md) rule 1). New settings are appended after the design's string and read by name (`Public_Render::flip_trigger()` is the pattern). Writers of `css`: the editor save, create, clone and import (copied verbatim, so appended keys travel). |
 | Data | Tables `oxi_div_style`, `oxi_div_list`, `oxi_div_import`, shared with older Oxilab plugins, so every query filters `type = 'flip'` (fonts: `oxi-addons-flip`). A new option goes into `Classes/Data_Cleaner.php` (SETTINGS or OPTIONS). |
 | Assets | Plain CSS and JS, no build step. Admin: `asset/backend/`; front end: `asset/frontend/`. Admin CSS per page in `Includes/Assets.php`; the editor's libraries in `Inc_Helper/CSS_JS_Loader.php`; front assets enqueued by `Public_Render::public_loader()` while a flip box renders. |
-| Pro check | The filter `oxi-flip-box-plugin/pro_version` → `Admin_helper::check_current_tabs()` (legacy option `oxilab_flip_box_license_status` = `valid`, or `wpkin_fb_v()->can_use_premium_code()`); registered only in admin. Notices use `has_pro_access()` (filterable with `oxilab_flip_box_has_pro_access`). |
+| Pro check | The filter `oxi-flip-box-plugin/pro_version` → `Admin_helper::check_current_tabs()` (legacy option `oxilab_flip_box_license_status` = `valid`, or `wpkin_fb_v()->can_use_premium_code()`); registered only in admin. Notices use `has_pro_access()` (filterable with `oxilab_flip_box_has_pro_access`). When the Freemius SDK can't load (`index.php`), `wpkin_fb_v()` is `Classes\Freemius_Fallback`, whose checks all return false: the site runs as free. Never make a licence check default to "Pro" when the SDK is missing. |
 | Hex strings | `Admin_Filters()` and the license checks name hooks and options as hex (`fixed_data()`); decoded in [../code/hooks-shortcodes.md](../code/hooks-shortcodes.md). Write plain strings in new code. |
 
 ## Style
@@ -245,8 +245,9 @@ CSS inline in Elementor, Divi and block previews so it travels with the extracte
 2. The version lives in three places: the `Version:` header and `const VERSION` in `index.php`, and `Stable tag:` in
    `readme.txt`. `asset/blocks/flipbox/block.json` has its own `version` (3.1.0).
 3. Changelog lines go in the top section of `readme.txt` (format in [00-general.md](00-general.md) rule 6).
-4. Richard commits on `dev` and pushes a tag. `.github/workflows/deploy-org.yml` (10up deploy action, slug
-   `image-hover-effects-ultimate-visual-composer`) ships to WordPress.org SVN, including `.wordpress-org/`.
+4. Richard commits on `dev`, pushes a tag and publishes a GitHub Release from it. Only the published release (not a
+   pre-release, not the tag push) runs `.github/workflows/deploy-org.yml` (10up deploy action, slug
+   `image-hover-effects-ultimate-visual-composer`), which ships to WordPress.org SVN, including `.wordpress-org/`.
    `update-assets.yml` listens to a `trunk` branch this repo doesn't have. Claude never commits, tags or pushes
    unless asked.
 5. What ships is decided by `.gitattributes` `export-ignore` (`docs/`, `CLAUDE.md`, `.wordpress-org/`, `.github/`,

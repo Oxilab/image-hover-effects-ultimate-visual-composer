@@ -3,7 +3,7 @@
  * Plugin Name:       Flipbox - Awesomes Flip Boxes Image Overlay
  * Plugin URI:        https://oxilab.dev/flipbox
  * Description:       Flipbox - Awesomes Flip Boxes Image Overlay is the most easiest Flip builder Plugin. Create multiple Flip or  Flipboxes  with this.
- * Version:           3.1.2
+ * Version:           3.1.3
  * Author:            Oxilab
  * Author URI:        https://oxilab.dev
  * Text Domain:       oxi-flip-box-plugin
@@ -22,10 +22,35 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 require_once __DIR__ . '/vendor/autoload.php';
 
+/*
+ * The Freemius SDK comes in through Composer's "files" autoload above.
+ * Composer skips a file whose id another plugin's autoloader registered
+ * first (the id is the same in every plugin that installs
+ * freemius/wordpress-sdk), so when another plugin ships the SDK through
+ * Composer too, Flipbox's copy is never read. Usually that other copy
+ * defines the SDK functions; when it does not (a prefixed or stripped copy,
+ * or an unrelated class named Freemius), activation died with "Call to
+ * undefined function fs_dynamic_init()" (customer report, 2026-12-08).
+ * Load the SDK directly in that case: start.php is written to be included
+ * by every Freemius plugin and returns at once when the SDK is already
+ * loaded.
+ *
+ * @since 3.1.3
+ */
+if ( ! function_exists( 'fs_dynamic_init' ) && file_exists( __DIR__ . '/vendor/freemius/wordpress-sdk/start.php' ) ) {
+	require_once __DIR__ . '/vendor/freemius/wordpress-sdk/start.php';
+}
+
 if ( ! function_exists( 'wpkin_fb_v' ) ) {
     // Create a helper function for easy SDK access.
     function wpkin_fb_v() {
         global $wpkin_fb_v;
+
+        if ( ! isset( $wpkin_fb_v ) && ! function_exists( 'fs_dynamic_init' ) ) {
+            // The SDK is blocked by another plugin (see the note above the
+            // autoloader): run as a free site instead of a fatal error.
+            $wpkin_fb_v = new \OXI_FLIP_BOX_PLUGINS\Classes\Freemius_Fallback();
+        }
 
         if ( ! isset( $wpkin_fb_v ) ) {
             $wpkin_fb_v = fs_dynamic_init(
@@ -81,7 +106,7 @@ if ( ! class_exists( 'Oxilab_Flipbox' ) ) {
 		/**
 		 * Plugin Version
 		 */
-        const VERSION = '3.1.2';
+        const VERSION = '3.1.3';
 
 		/**
 		 * Php Version

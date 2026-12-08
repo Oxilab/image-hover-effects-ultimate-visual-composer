@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/Freemius/wordpress-sdk.git",
-                "reference": "fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308"
+                "reference": "0875c4ee3c941572f44d60cb2a687c54295db3d7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Freemius/wordpress-sdk/zipball/fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308",
-                "reference": "fa43eb92ae9dffa0d9f5ae11b5a1739bd7222308",
+                "url": "https://api.github.com/repos/Freemius/wordpress-sdk/zipball/0875c4ee3c941572f44d60cb2a687c54295db3d7",
+                "reference": "0875c4ee3c941572f44d60cb2a687c54295db3d7",
                 "shasum": ""
             },
             "require": {
@@ -30,7 +30,7 @@
                 "phpstan/extension-installer": "^1.3",
                 "squizlabs/php_codesniffer": "^3.7",
                 "szepeviktor/phpstan-wordpress": "^1.3",
-                "wp-coding-standards/wpcs": "^2.3"
+                "wp-coding-standards/wpcs": "^3.4.1"
             },
             "default-branch": true,
             "type": "library",
@@ -58,7 +58,7 @@
                 "issues": "https://github.com/Freemius/wordpress-sdk/issues",
                 "source": "https://github.com/Freemius/wordpress-sdk/tree/master"
             },
-            "time": "2026-07-09T08:50:52+00:00"
+            "time": "2026-10-22T12:00:44+00:00"
         }
     ],
     "packages-dev": [
@@ -295,12 +295,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "8d2b672aff65a1a4dbf7936cec27d19f51989412"
+                "reference": "377f3b96a04cfd9fc0a787daf34be7eddda0fdc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/8d2b672aff65a1a4dbf7936cec27d19f51989412",
-                "reference": "8d2b672aff65a1a4dbf7936cec27d19f51989412",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/377f3b96a04cfd9fc0a787daf34be7eddda0fdc0",
+                "reference": "377f3b96a04cfd9fc0a787daf34be7eddda0fdc0",
                 "shasum": ""
             },
             "require": {
@@ -345,7 +345,7 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/master"
             },
-            "time": "2026-10-05T07:07:23+00:00"
+            "time": "2026-11-28T18:15:07+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -558,16 +558,16 @@
         },
         {
             "name": "phpcompatibility/phpcompatibility-paragonie",
-            "version": "2.0.0-alpha2",
+            "version": "2.0.0-alpha4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCompatibility/PHPCompatibilityParagonie.git",
-                "reference": "7a979711c87d8202b52f56c56bd719d09d8ed7f5"
+                "reference": "a614da15c6c1ad899124cef27b6b160f8afc1773"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCompatibility/PHPCompatibilityParagonie/zipball/7a979711c87d8202b52f56c56bd719d09d8ed7f5",
-                "reference": "7a979711c87d8202b52f56c56bd719d09d8ed7f5",
+                "url": "https://api.github.com/repos/PHPCompatibility/PHPCompatibilityParagonie/zipball/a614da15c6c1ad899124cef27b6b160f8afc1773",
+                "reference": "a614da15c6c1ad899124cef27b6b160f8afc1773",
                 "shasum": ""
             },
             "require": {
@@ -625,7 +625,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2025-11-29T13:09:49+00:00"
+            "time": "2026-12-06T03:32:12+00:00"
         },
         {
             "name": "phpcompatibility/phpcompatibility-wp",
@@ -633,12 +633,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCompatibility/PHPCompatibilityWP.git",
-                "reference": "d62fd8870f8266929d1a4d14dbe3b2771f7a7576"
+                "reference": "d77eda96cc8fd4a458d13f5e4a430fa14ddf9412"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCompatibility/PHPCompatibilityWP/zipball/d62fd8870f8266929d1a4d14dbe3b2771f7a7576",
-                "reference": "d62fd8870f8266929d1a4d14dbe3b2771f7a7576",
+                "url": "https://api.github.com/repos/PHPCompatibility/PHPCompatibilityWP/zipball/d77eda96cc8fd4a458d13f5e4a430fa14ddf9412",
+                "reference": "d77eda96cc8fd4a458d13f5e4a430fa14ddf9412",
                 "shasum": ""
             },
             "require": {
@@ -693,7 +693,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-08-15T17:46:53+00:00"
+            "time": "2026-12-06T03:43:54+00:00"
         },
         {
             "name": "phpcsstandards/phpcsextra",
@@ -701,12 +701,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHPCSExtra.git",
-                "reference": "48cfe485e672e70ad62c010dbbcfc443a4d31695"
+                "reference": "fc65292ed2266e89754a32f86b9089f1ccc5fc1c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHPCSExtra/zipball/48cfe485e672e70ad62c010dbbcfc443a4d31695",
-                "reference": "48cfe485e672e70ad62c010dbbcfc443a4d31695",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHPCSExtra/zipball/fc65292ed2266e89754a32f86b9089f1ccc5fc1c",
+                "reference": "fc65292ed2266e89754a32f86b9089f1ccc5fc1c",
                 "shasum": ""
             },
             "require": {
@@ -717,7 +717,7 @@
             "require-dev": {
                 "php-parallel-lint/php-console-highlighter": "^1.0",
                 "php-parallel-lint/php-parallel-lint": "^1.4.0",
-                "phpcsstandards/phpcsdevcs": "^1.2.0",
+                "phpcsstandards/phpcsdevcs": "^1.3.1",
                 "phpcsstandards/phpcsdevtools": "^1.2.1",
                 "phpunit/phpunit": "^4.5 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.3.4"
             },
@@ -776,7 +776,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-10-21T02:34:44+00:00"
+            "time": "2026-12-06T04:08:54+00:00"
         },
         {
             "name": "phpcsstandards/phpcsutils",
@@ -784,12 +784,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHPCSUtils.git",
-                "reference": "33a13f5bdc00d46cd9ff2ee3f1f0b8078c5c20a1"
+                "reference": "acc3ae01ef2938a7a28eb294d5583ee425b5bd57"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHPCSUtils/zipball/33a13f5bdc00d46cd9ff2ee3f1f0b8078c5c20a1",
-                "reference": "33a13f5bdc00d46cd9ff2ee3f1f0b8078c5c20a1",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHPCSUtils/zipball/acc3ae01ef2938a7a28eb294d5583ee425b5bd57",
+                "reference": "acc3ae01ef2938a7a28eb294d5583ee425b5bd57",
                 "shasum": ""
             },
             "require": {
@@ -801,7 +801,7 @@
                 "ext-filter": "*",
                 "php-parallel-lint/php-console-highlighter": "^1.0",
                 "php-parallel-lint/php-parallel-lint": "^1.4.0",
-                "phpcsstandards/phpcsdevcs": "^1.2.0",
+                "phpcsstandards/phpcsdevcs": "^1.3.1",
                 "yoast/phpunit-polyfills": "^1.1.0 || ^2.0.0 || ^3.0.0"
             },
             "default-branch": true,
@@ -870,7 +870,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-10-21T02:12:17+00:00"
+            "time": "2026-12-06T04:07:36+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -1197,12 +1197,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "6d6ba6bd96756f0f10c362ab4b3f27fd74a462c2"
+                "reference": "e38c683b3f0bbad17fd58fdf393cbdf08ae60a57"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/6d6ba6bd96756f0f10c362ab4b3f27fd74a462c2",
-                "reference": "6d6ba6bd96756f0f10c362ab4b3f27fd74a462c2",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/e38c683b3f0bbad17fd58fdf393cbdf08ae60a57",
+                "reference": "e38c683b3f0bbad17fd58fdf393cbdf08ae60a57",
                 "shasum": ""
             },
             "require": {
@@ -1284,7 +1284,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-10-16T04:26:32+00:00"
+            "time": "2026-12-07T07:53:23+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -2304,12 +2304,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPCSStandards/PHP_CodeSniffer.git",
-                "reference": "4682ac59887211d071b204054f6ba060c04b6a09"
+                "reference": "afef89563e36b340bdaa71ae349403c18c193429"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/4682ac59887211d071b204054f6ba060c04b6a09",
-                "reference": "4682ac59887211d071b204054f6ba060c04b6a09",
+                "url": "https://api.github.com/repos/PHPCSStandards/PHP_CodeSniffer/zipball/afef89563e36b340bdaa71ae349403c18c193429",
+                "reference": "afef89563e36b340bdaa71ae349403c18c193429",
                 "shasum": ""
             },
             "require": {
@@ -2375,7 +2375,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-08-20T23:49:49+00:00"
+            "time": "2026-12-06T05:01:05+00:00"
         },
         {
             "name": "theseer/tokenizer",
@@ -2495,7 +2495,7 @@
         },
         {
             "name": "wp-phpunit/wp-phpunit",
-            "version": "6.9.8",
+            "version": "6.9.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-phpunit/wp-phpunit.git",
