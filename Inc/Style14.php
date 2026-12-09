@@ -86,7 +86,6 @@ class Style14 extends Admin_Render {
         $this->oxilab_flip_box_admin_color( 'front-icon-background', $this->style[11], 'rgba', 'Icon Background', 'Set your icon Background Color', 'background-color', '.oxilab-flip-box-' . $this->oxiid . '-data2' );
         $this->oxilab_flip_box_admin_number( 'front-icon-width', $this->style[79], '1', 'Number width', 'Set your Number Width and Height Size.' );
         $this->oxilab_flip_box_admin_number( 'front-icon-height', $this->style[75], '1', 'Number Box Hight', 'Set your Number Box height, start with the top.' );
-        $this->oxilab_flip_box_admin_number_double( 'front-icon-padding-top-bottom', $this->style[135], 'front-icon-padding-left-right', $this->style[137], 'Icon Padding', 'Set your Number Padding as Top Bottom and Left Right' );
         $this->oxilab_flip_box_admin_number( 'front-icon-border-radius', $this->style[81], '1', 'Border Radius', 'Set Your Number Border Radius' );
         ?>
                 </div>
@@ -151,7 +150,6 @@ class Style14 extends Admin_Render {
         $this->oxilab_flip_box_admin_color( 'backend-icon-background', $this->style[41], 'rgba', 'Icon Background', 'Set your icon Background Color', 'background-color', '.oxilab-flip-box-back-' . $this->oxiid . '-data2' );
         $this->oxilab_flip_box_admin_number( 'backend-icon-width', $this->style[201], '1', 'Icon width', 'Set your Icon Width and Height Size.' );
         $this->oxilab_flip_box_admin_number( 'backend-icon-height', $this->style[203], '1', 'Icon Box Hight', 'Set your Icon Box height, start with the top.' );
-        $this->oxilab_flip_box_admin_number_double( 'backend-icon-padding-top-bottom', $this->style[205], 'backend-icon-padding-left-right', $this->style[207], 'Icon Padding', 'Set your Icon Padding as Top Bottom and Left Right' );
         $this->oxilab_flip_box_admin_number( 'backend-icon-border-radius', $this->style[209], '1', 'Border Radius', 'Set Your Icon Border Radius' );
         ?>
                 </div>
@@ -199,7 +197,7 @@ class Style14 extends Admin_Render {
         $this->oxilab_flip_box_admin_color( 'backend-button-hover-background', $this->style[37], 'rgba', 'Button Hover Background', 'Set your Backend Button Hover Background Color', 'background-color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data:hover' );
         $this->oxilab_flip_box_admin_font_family( 'backend-button-family', $this->style[213], 'Font Family', 'Give your Prepared Font from our Google Font List' );
         $this->oxilab_flip_box_admin_font_style( 'backend-button-style', $this->style[215], 'Font Style', 'Set your Backend Button Font Style' );
-        $this->oxilab_flip_box_admin_font_weight( 'backend-button-weight', $this->style[117], 'Font Weight', 'Give your Backend Button Font Weight' );
+        $this->oxilab_flip_box_admin_font_weight( 'backend-button-weight', $this->style[217], 'Font Weight', 'Give your Backend Button Font Weight' );
         $this->oxilab_flip_box_admin_number_double( 'backend-button-info-padding-top', $this->style[219], 'backend-button-info-padding-left', $this->style[221], 'Padding', 'Set Your Backend Button Padding Top Bottom and left Right' );
         $this->oxilab_flip_box_admin_number( 'backend-button-border-radius', $this->style[223], '1', 'Border Radius', 'Set your Backend Button Border Radius' );
         $this->oxilab_flip_box_admin_text_align( 'backend-button-text-align', $this->style[225], 'Text Align', 'Give your Backend Button Text Align' );

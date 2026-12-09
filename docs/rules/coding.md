@@ -17,7 +17,7 @@ how a release goes out. Read [00-general.md](00-general.md) first. The code refe
 | Data | Tables `oxi_div_style`, `oxi_div_list`, `oxi_div_import`, shared with older Oxilab plugins, so every query filters `type = 'flip'` (fonts: `oxi-addons-flip`). A new option goes into `Classes/Data_Cleaner.php` (SETTINGS or OPTIONS). |
 | Assets | Plain CSS and JS, no build step. Admin: `asset/backend/`; front end: `asset/frontend/`. Admin CSS per page in `Includes/Assets.php`; the editor's libraries in `Inc_Helper/CSS_JS_Loader.php`; front assets enqueued by `Public_Render::public_loader()` while a flip box renders. |
 | Pro check | The filter `oxi-flip-box-plugin/pro_version` → `Admin_helper::check_current_tabs()` (legacy option `oxilab_flip_box_license_status` = `valid`, or `wpkin_fb_v()->can_use_premium_code()`); registered only in admin. Notices use `has_pro_access()` (filterable with `oxilab_flip_box_has_pro_access`). When the Freemius SDK can't load (`index.php`), `wpkin_fb_v()` is `Classes\Freemius_Fallback`, whose checks all return false: the site runs as free. Never make a licence check default to "Pro" when the SDK is missing. |
-| Hex strings | `Admin_Filters()` and the license checks name hooks and options as hex (`fixed_data()`); decoded in [../code/hooks-shortcodes.md](../code/hooks-shortcodes.md). Write plain strings in new code. |
+| Hex strings | Until 3.1.3 `Admin_Filters()` and the license checks named hooks and options as hex (`fixed_data()`); they are plain strings now (the WordPress.org review team reads hex names as obfuscation). `fixed_data()` stays for compatibility, unused. Write plain strings. |
 
 ## Style
 

@@ -25,7 +25,7 @@ the plugin version.
 | File | Role |
 | --- | --- |
 | `editor.js` | Background saves, preview patching (`morph()`), item dialogs from templates, clone and delete, toast, CodeMirror sync, copy buttons |
-| `js-files/styleN.js` | Per template live preview helpers (1 to 28) |
+| `js-files/styleN.js` | Per template live preview helpers (1 to 29; they call `oxiFlipPreviewCss()` from vendor.js, one style element per rule) |
 | `create.js` | "Use this design" dialog, "Remove from list" |
 | `home.js` | DataTables, copy, clone and delete dialogs, import dialog |
 | `import.js` | "Add to Create New" |

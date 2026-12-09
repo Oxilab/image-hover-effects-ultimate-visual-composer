@@ -100,6 +100,17 @@ class Admin_Render {
      */
     public $StyleName;
 
+    /**
+     * Import table, font lists, row type and preview wrapper (declared for PHP 8.2).
+     *
+     * @since 3.1.3
+     */
+    public $import_table;
+    public $font_family = [];
+    public $google_font = [];
+    public $oxitype;
+    public $WRAPPER; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase -- existing property name, also declared in Public_Render.
+
     public function style() {
         return '';
     }
@@ -125,7 +136,17 @@ class Admin_Render {
                     $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} ( files, styleid) VALUES ( %s, %d)", [ $child, $this->oxiid ] ) );
                 } elseif ( $id != '' && is_numeric( $id ) ) {
                     $item_id = (int) $id;
-                    $this->wpdb->update( "$this->child_table", [ 'files' => $child ], [ 'id' => $item_id ], [ '%s' ], [ '%d' ] );
+                    // Only an item of the flip box being edited (3.1.3).
+                    $this->wpdb->update(
+                        "$this->child_table",
+                        [ 'files' => $child ],
+                        [
+                            'id'      => $item_id,
+                            'styleid' => (int) $this->oxiid,
+                        ],
+                        [ '%s' ],
+                        [ '%d', '%d' ]
+                    );
                 }
             }
         }
@@ -195,7 +216,7 @@ class Admin_Render {
      */
     public function render() {
 
-        wp_enqueue_script( 'flipbox-admin' . strtolower( $this->dbdata['style_name'] ), OXI_FLIP_BOX_URL . 'asset/backend/js-files/' . strtolower( $this->dbdata['style_name'] ) . '.js', false, OXI_FLIP_BOX_PLUGIN_VERSION );
+        wp_enqueue_script( 'flipbox-admin' . strtolower( $this->StyleName ), OXI_FLIP_BOX_URL . 'asset/backend/js-files/' . strtolower( $this->StyleName ) . '.js', [ 'jquery', 'oxi-flip-box-addons-vendor' ], OXI_FLIP_BOX_PLUGIN_VERSION, true );
 		?>
         <div class="wrap">
             <div class="oxi-addons-wrapper">
@@ -442,7 +463,11 @@ class Admin_Render {
                 die( 'You do not have sufficient permissions to access this page.' );
             } else {
                 $item_id = (int) $_POST['item-id'];
-                $child = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->child_table . ' WHERE id = %d ', $item_id ), ARRAY_A );
+                // Only an item of the flip box being edited (3.1.3).
+                $child = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->child_table . ' WHERE id = %d AND styleid = %d', $item_id, $this->oxiid ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
+                if ( ! $child ) {
+                    return;
+                }
                 $demos = '{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}{#}|{#}';
                 $hild_editable = explode( '{#}|{#}', $demos );
                 $d_editable = explode( '{#}|{#}', $child['files'] );
@@ -510,7 +535,8 @@ class Admin_Render {
                 die( 'You do not have sufficient permissions to access this page.' );
             } else {
                 $item_id = (int) $_POST['item-id'];
-                $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM {$this->child_table} WHERE id = %d ", $item_id ) );
+                // Only an item of the flip box being edited (3.1.3).
+                $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM {$this->child_table} WHERE id = %d AND styleid = %d", $item_id, $this->oxiid ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
             }
         }
     }
@@ -562,7 +588,7 @@ class Admin_Render {
                                             _wpnonce: "' . wp_create_nonce( 'oxi-flip-box-editor' ) . '",
                                             functionname: "addons_rearrange",
                                             rawdata: rawdata,
-                                            styleid: "",
+                                            styleid: "' . (int) $this->oxiid . '",
                                             childid: "",
                                         },
                                         success: function (response) {
@@ -937,7 +963,9 @@ class Admin_Render {
         if ( ! empty( $this->dbdata['css'] ) ) :
             $this->style = explode( '|', stripslashes( $this->dbdata['css'] ) );
         endif;
-        $this->StyleName = ucfirst( str_replace( '-', '_', $this->dbdata['style_name'] ) );
+        // Menu::Flip_Create() only opens Flipbox rows with a known template; the
+        // same check here, as the name becomes a class name (3.1.3).
+        $this->StyleName = \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( $this->dbdata['style_name'] );
         $this->oxitype = ucfirst( $this->dbdata['type'] );
         $this->import_font_family();
     }

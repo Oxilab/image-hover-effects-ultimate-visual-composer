@@ -24,7 +24,6 @@ class Style27 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -212,7 +211,7 @@ background-size: 100% 100%;
                     font-family: ' . $this->font_familly( $styledata[81] ) . ';
                     font-weight: ' . $styledata[85] . ';
                     font-style:' . $styledata[83] . ';
-                    padding:' . $styledata[89] . 'px ' . $styledata[93] . 'px ' . $styledata[91] . 'px ' . $styledata[93] . 'px;
+                    padding:' . $styledata[89] . 'px ' . $styledata[95] . 'px ' . $styledata[91] . 'px ' . $styledata[93] . 'px;
 
                 }
                 .oxilab-flip-box-back-' . $styleid . '{

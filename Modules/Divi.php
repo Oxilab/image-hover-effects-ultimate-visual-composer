@@ -183,11 +183,14 @@ class Divi {
         if ( null === $this->wpdb ) {
             $this->Public_loader();
         }
-        $style = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->parent_table . ' WHERE id = %d', $styleid ), ARRAY_A );
+        $style = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->parent_table . ' WHERE id = %d AND type = %s', $styleid, 'flip' ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
         if ( empty( $style ) ) {
             return '';
         }
-        $style_name = ucfirst( $style['style_name'] );
+        $style_name = \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( $style['style_name'] );
+        if ( '' === $style_name ) {
+            return '';
+        }
         $child      = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM $this->child_table WHERE styleid = %d ORDER by id ASC", $styleid ), ARRAY_A );
         $class      = 'OXI_FLIP_BOX_PLUGINS\\Public_Render\\' . $style_name;
         if ( ! class_exists( $class ) ) {

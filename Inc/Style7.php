@@ -218,7 +218,7 @@ class Style7 extends Admin_Render {
                 . ' oxilab-flip-effects |' . sanitize_text_field( $_POST['oxilab-flip-effects'] ) . '|'
                 . ' front-background-color |' . sanitize_text_field( $_POST['front-background-color'] ) . '|'
                 . ' || '
-                . ' front-icon-color |' . sanitize_text_field( $_POST['front-icon-color'] ) . '|'
+                . ' front-icon-color |' . sanitize_hex_color( isset( $_POST['front-icon-color'] ) ? sanitize_text_field( wp_unslash( $_POST['front-icon-color'] ) ) : '' ) . '|' // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in Admin_Render::style_data() before register_style() runs.
                 . ' ||'
                 . ' front-heading-color |' . sanitize_hex_color( $_POST['front-heading-color'] ) . '|'
                 . ' backend-background-color |' . sanitize_text_field( $_POST['backend-background-color'] ) . '|'

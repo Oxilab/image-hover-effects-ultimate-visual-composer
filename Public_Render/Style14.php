@@ -24,7 +24,6 @@ class Style14 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -115,7 +114,6 @@ class Style14 extends Public_Render {
                             $this->admin_edit_panel( $value['id'] );
                             ?>
                         </div>
-                        <style>
 					<?php
 					if ( $filesdata[5] != '' ) {
 						$this->inline_css .= '.oxilab-flip-box-body-' . $styleid . '-' . $value['id'] . ' .oxilab-flip-box-front{
@@ -134,7 +132,6 @@ background-size: 100% 100%;
 }';
 					}
 					?>
-                        </style>
                     </div>
                     <?php
                 endif;

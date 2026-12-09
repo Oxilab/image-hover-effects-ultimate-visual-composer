@@ -14,6 +14,9 @@ class Support_Reviews {
      * @return void
      */
     public function dismiss_button_scripts() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
         wp_enqueue_script( 'oxilab_flip-admin-notice', OXI_FLIP_BOX_URL . 'asset/backend/js/admin-notice.js', [ 'jquery' ], filemtime( OXI_FLIP_BOX_PATH . 'asset/backend/js/admin-notice.js' ), true );
         wp_localize_script(
             'oxilab_flip-admin-notice', 'oxilab_flip_notice_dissmiss', [
@@ -30,8 +33,15 @@ class Support_Reviews {
      * @return void
      */
     public function notice_dissmiss() {
+        // The notice is for administrators only, so is its dismissal (3.1.3).
+        if ( ! current_user_can( 'manage_options' ) ) :
+            wp_send_json_error( __( 'Insufficient permissions', 'oxi-flip-box-plugin' ), 403 );
+        endif;
         if ( isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'oxilab_flip_notice_dissmiss' ) ) :
-            $notice = isset( $_POST['notice'] ) ? sanitize_text_field( $_POST['notice'] ) : '';
+            $notice = isset( $_POST['notice'] ) ? sanitize_key( wp_unslash( $_POST['notice'] ) ) : '';
+            if ( ! in_array( $notice, [ 'maybe', 'success', 'never' ], true ) ) :
+                wp_send_json_error( __( 'Invalid request', 'oxi-flip-box-plugin' ), 400 );
+            endif;
             if ( $notice == 'maybe' ) :
                 $data = strtotime( 'now' );
                 update_option( 'oxilab_flip_box_activation_date', $data );
@@ -137,6 +147,9 @@ class Support_Reviews {
      * @return void
      */
     public function admin_enqueue_scripts() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
         wp_enqueue_script( 'jquery' );
         wp_enqueue_style( 'oxilab_flip-admin-notice-css', OXI_FLIP_BOX_URL . 'asset/backend/css/notice.css', false, filemtime( OXI_FLIP_BOX_PATH . 'asset/backend/css/notice.css' ) );
         $this->dismiss_button_scripts();

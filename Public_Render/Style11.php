@@ -80,7 +80,7 @@ class Style11 extends Public_Render {
                                                         <?php
                                                         if ( $filesdata[13] != '' && $filesdata[15] != '' ) {
                                                             ?>
-                                                            <a href="<?php echo esc_url( $filesdata[15] ); ?>'" target="<?php echo esc_attr( $styledata[53] ); ?>">
+                                                            <a href="<?php echo esc_url( $filesdata[15] ); ?>" target="<?php echo esc_attr( $styledata[53] ); ?>">
                                                                 <span class="oxilab-button">
                                                                     <span class="oxilab-button-data">
                                                                         <?php $this->text_render( $filesdata[13] ); ?>
@@ -266,7 +266,7 @@ class Style11 extends Public_Render {
                 }
                 .oxilab-flip-box-back-' . $styleid . '-data .oxilab-icon-data{
                     display: inline-block;
-                    Border-bottom-color: ' . $styledata[17] . ';
+                    border-bottom-color: ' . $styledata[17] . ';
                     width: ' . $styledata[127] . 'px;
                     height: ' . $styledata[127] . 'px;
                     border-bottom: ' . $styledata[105] . 'px solid;

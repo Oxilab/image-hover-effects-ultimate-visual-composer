@@ -24,7 +24,6 @@ class Style18 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -44,7 +43,6 @@ class Style18 extends Public_Render {
                             <?php
                             if ( $filesdata[9] == '' && $filesdata[11] != '' ) {
                                 echo '<a href="' . esc_url( $filesdata[11] ) . '" target="' . esc_attr( $styledata[53] ) . '">';
-                                echo '</a>';
                             }
                             ?>
                             <div class="oxilab-flip-box-body-absulote">
@@ -57,7 +55,7 @@ class Style18 extends Public_Render {
                                                         <div class="oxilab-image">
                                                             <img src="<?php echo esc_url( $filesdata[5] ); ?>" 
                                                             <?php
-                                                            if ( isset( $filesdata[15] ) ) :
+                                                            if ( isset( $filesdata[19] ) ) :
 																echo 'alt="' . esc_attr( $filesdata[19] ) . '"';
                                                             endif;
                                                             ?>

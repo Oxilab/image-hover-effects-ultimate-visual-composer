@@ -17,11 +17,11 @@ class Widget extends \WP_Widget {
         if ( isset( $instance['title'] ) ) {
             $title = $instance['title'];
         } else {
-            $title = esc_html__( '1', 'image-hover-effects-ultimate-visual-composer' );
+            $title = '1';
         }
         ?>
         <p>
-            <label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html( 'Style ID:' ); ?></label>
+            <label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Style ID:', 'oxi-flip-box-plugin' ); ?></label>
             <input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
         </p>
         <?php
@@ -29,7 +29,7 @@ class Widget extends \WP_Widget {
 
     function __construct() {
         parent::__construct(
-            'oxi_flip_box_widget', esc_html__( 'Flipbox - Awesomes Flip Boxes Image Overlay', 'image-hover-effects-ultimate-visual-composer' ), [ 'description' => esc_html__( 'Flipbox - Awesomes Flip Boxes Image Overlay', 'image-hover-effects-ultimate-visual-composer' ) ]
+            'oxi_flip_box_widget', esc_html__( 'Flipbox - Awesomes Flip Boxes Image Overlay', 'oxi-flip-box-plugin' ), [ 'description' => esc_html__( 'Flipbox - Awesomes Flip Boxes Image Overlay', 'oxi-flip-box-plugin' ) ]
         );
     }
 

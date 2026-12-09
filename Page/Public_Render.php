@@ -82,6 +82,29 @@ class Public_Render {
      */
     public static $block_preview = false;
 
+    /**
+     * Flip box ids being rendered right now, so a flip box whose text holds
+     * its own shortcode (or two that hold each other's) renders once instead
+     * of forever (a fatal for every visitor, audit 2026-12-09).
+     *
+     * @since 3.1.3
+     * @var array<int,true>
+     */
+    public static $rendering = [];
+
+    /**
+     * The template class name for a stored style name, or '' when the name is
+     * not one of the plugin's templates. Stored names reach class_exists() and
+     * the autoloader, so only "style" plus a number is ever accepted.
+     *
+     * @since 3.1.3
+     * @param  mixed $style_name Stored style_name.
+     * @return string "Style12" or ''.
+     */
+    public static function template( $style_name ) {
+        return is_string( $style_name ) && preg_match( '/^style[\s_-]*(\d{1,3})$/i', trim( $style_name ), $m ) ? 'Style' . (int) $m[1] : '';
+    }
+
 
 
     /**
@@ -450,10 +473,19 @@ JS;
      */
     public function __construct( array $dbdata = [], array $child = [], $admin = 'user' ) {
         if ( count( $dbdata ) > 0 ) :
+            $id = isset( $dbdata['id'] ) ? (int) $dbdata['id'] : 0;
+            if ( $id && isset( self::$rendering[ $id ] ) ) {
+                return; // Already inside this flip box's own render.
+            }
             $this->dbdata = $dbdata;
             $this->child = $child;
             $this->admin = $admin;
-            $this->loader();
+            self::$rendering[ $id ] = true;
+            try {
+                $this->loader();
+            } finally {
+                unset( self::$rendering[ $id ] );
+            }
         endif;
     }
 

@@ -105,7 +105,12 @@ trait Public_Helper {
                 $this->Public_loader();
             }
             $style = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->parent_table . ' WHERE id = %d ', $styleid ), ARRAY_A );
-            $style_name = ucfirst( $style['style_name'] );
+            // Only a flip box with one of the plugin's templates (the name goes to
+            // the autoloader): a missing id or another plugin's row prints nothing.
+            $style_name = is_array( $style ) ? \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( $style['style_name'] ) : '';
+            if ( '' === $style_name ) :
+                return;
+            endif;
             $child = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM $this->child_table WHERE styleid = %d ORDER by id ASC", $styleid ), ARRAY_A );
             $C = 'OXI_FLIP_BOX_PLUGINS\Public_Render\\' . $style_name;
             if ( class_exists( $C ) ) :

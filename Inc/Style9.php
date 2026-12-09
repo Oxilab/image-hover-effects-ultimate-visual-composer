@@ -184,7 +184,7 @@ class Style9 extends Admin_Render {
                         General Settings
                     </div>
                     <?php
-                    $this->oxilab_flip_box_admin_color( 'front-background-color', $this->style[5], 'rgba', 'Background Color', 'Set your Front Background Color', 'background-color  ', '.oxilab-flip-box-' . $this->oxiid . '' );
+                    $this->oxilab_flip_box_admin_color( 'front-background-color', $this->style[5], 'rgba', 'Background Color', 'Set your Front Background Color', 'background-color', '.oxilab-flip-box-' . $this->oxiid . '' );
                     $this->oxilab_flip_box_admin_number_double( 'front-padding-top', $this->style[71], 'front-padding-left', $this->style[73], 'Padding', 'Set your Front Padding as Top Bottom and Left Right' );
                     ?>
                 </div>
@@ -269,8 +269,8 @@ class Style9 extends Admin_Render {
                     </div>
                     <?php
                     $this->oxilab_flip_box_admin_number( 'backend-button-size', $this->style[125], '1', 'Font Size', 'Set your Backend Button Font Size' );
-                    $this->oxilab_flip_box_admin_color( 'backend-button-color', $this->style[21], '', 'Button Color', 'Set your Backend Button Color', 'color', ' .oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data' );
-                    $this->oxilab_flip_box_admin_color( 'backend-button-background', $this->style[23], 'rgba', 'Buton Background', 'Set your Backend Button Background Color', 'background-color', ' .oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data' );
+                    $this->oxilab_flip_box_admin_color( 'backend-button-color', $this->style[21], '', 'Button Color', 'Set your Backend Button Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data' );
+                    $this->oxilab_flip_box_admin_color( 'backend-button-background', $this->style[23], 'rgba', 'Buton Background', 'Set your Backend Button Background Color', 'background-color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data' );
                     $this->oxilab_flip_box_admin_color( 'backend-button-hover-color', $this->style[25], '', 'Button Hover', 'Set your Backend Button Hover Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data:hover' );
                     $this->oxilab_flip_box_admin_color( 'backend-button-hover-background', $this->style[27], 'rgba', 'Button Hover Background', 'Set your Backend Button Hover Background Color', 'background-color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-button-data:hover' );
                     $this->oxilab_flip_box_admin_font_family( 'backend-button-family', $this->style[127], 'Font Family', 'Give your Prepared Font from our Google Font List' );

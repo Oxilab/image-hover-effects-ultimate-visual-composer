@@ -35,6 +35,28 @@ class Admin_Ajax {
 	private static $instance = null;
 
     /**
+     * The only methods the oxi_flip_box_data request may call by name
+     * (audit 2026-12-09: any method of this class could be reached before).
+     *
+     * @since 3.1.3
+     */
+    const ACTIONS = [
+        'oxi_flipbox_support_massage',
+        'oxi_addons_pre_loader',
+        'addons_rearrange',
+        'create_flip',
+        'oxi_addons_user_permission',
+        'oxi_addons_font_awesome',
+        'oxi_addons_google_font',
+        'oxi_flipbox_delete_data_on_uninstall',
+        'oxi_flipbox_delete_all_data',
+        'shortcode_active',
+        'shortcode_delete',
+        'shortcode_deactive',
+        'get_shortcode_export',
+    ];
+
+    /**
      * Database Import Table
      *
      * @since 3.1.0
@@ -96,20 +118,25 @@ class Admin_Ajax {
         if ( ! current_user_can( $user_permission ) ) :
             return wp_die( 'You do not have permission.' );
         endif;
-        $list = explode( ',', $data );
-        foreach ( $list as $value ) {
-            if ( ! (int) $list ) :
-                return;
+        // Items of the flip box being edited only (3.1.3): each id must be a
+        // number, belong to that flip box and to a Flipbox row. Re-inserting
+        // keeps the type column, so the item stays Flipbox's.
+        $styleid = (int) $styleid;
+        foreach ( explode( ',', (string) $data ) as $value ) {
+            $value = (int) $value;
+            if ( $value <= 0 ) :
+                continue;
             endif;
-            $data = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->child_table WHERE id = %d ", $value ), ARRAY_A );
-            $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, files, css) VALUES (%d, %s, %s)", [ $data['styleid'], $data['files'], $data['css'] ] ) );
+            $data = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT l.* FROM {$this->child_table} l INNER JOIN {$this->parent_table} p ON p.id = l.styleid WHERE l.id = %d AND p.type = %s", $value, 'flip' ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
+            if ( ! $data || ( $styleid && (int) $data['styleid'] !== $styleid ) ) :
+                continue;
+            endif;
+            $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, type, files, css) VALUES (%d, %s, %s, %s)", [ $data['styleid'], (string) $data['type'], (string) $data['files'], (string) $data['css'] ] ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
             $redirect_id = $this->wpdb->insert_id;
             if ( $redirect_id == 0 ) {
                 return;
             }
-            if ( $redirect_id != 0 ) {
-                $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM $this->child_table WHERE id = %d", $value ) );
-            }
+            $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM $this->child_table WHERE id = %d", $value ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
         }
         echo 'success';
         return;
@@ -124,7 +151,11 @@ class Admin_Ajax {
             if ( ! (int) $styleid ) :
                 return;
             endif;
-            $newdata = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->parent_table . ' WHERE id = %d ', $styleid ), ARRAY_A );
+            // Flipbox's own rows only: the table is shared with other Oxilab plugins (3.1.3).
+            $newdata = $this->wpdb->get_row( $this->wpdb->prepare( 'SELECT * FROM ' . $this->parent_table . ' WHERE id = %d AND type = %s', $styleid, 'flip' ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
+            if ( ! $newdata ) :
+                return;
+            endif;
             $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->parent_table} (name, type, style_name, css) VALUES ( %s, %s, %s, %s)", [ $data, 'flip', $newdata['style_name'], $newdata['css'] ] ) );
             $redirect_id = $this->wpdb->insert_id;
             if ( $redirect_id > 0 ) :
@@ -141,13 +172,24 @@ class Admin_Ajax {
             endif;
             $newname = $params['name'];
             $rawdata = $params['style'];
-            $style = $rawdata['style'];
-            $child = $rawdata['child'];
+            $style = isset( $rawdata['style'] ) && is_array( $rawdata['style'] ) ? $rawdata['style'] : [];
+            $child = isset( $rawdata['child'] ) && is_array( $rawdata['child'] ) ? $rawdata['child'] : [];
+            // The template name becomes a class name, so only the plugin's own
+            // "styleN" names are stored (3.1.3).
+            $template = \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( isset( $style['style_name'] ) ? $style['style_name'] : '' );
+            if ( '' === $template ) :
+                return;
+            endif;
+            $style['style_name'] = strtolower( $template );
+            $style['css']        = isset( $style['css'] ) && is_string( $style['css'] ) ? $style['css'] : '';
             $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->parent_table} (name, type, style_name, css) VALUES ( %s, %s, %s, %s)", [ $newname, 'flip', $style['style_name'], $style['css'] ] ) );
             $redirect_id = $this->wpdb->insert_id;
             if ( $redirect_id > 0 ) :
                 foreach ( $child as $value ) {
-                    $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, type, files, css) VALUES (%d, %s, %s, %s)", [ $redirect_id, 'flip', $value['files'], $value['css'] ] ) );
+                    if ( ! is_array( $value ) ) :
+                        continue;
+                    endif;
+                    $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, type, files, css) VALUES (%d, %s, %s, %s)", [ $redirect_id, 'flip', isset( $value['files'] ) ? (string) $value['files'] : '', isset( $value['css'] ) ? (string) $value['css'] : '' ] ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
                 }
                 echo admin_url( "admin.php?page=oxi-flip-box-ultimate-new&styleid=$redirect_id" );
             endif;
@@ -292,8 +334,8 @@ class Admin_Ajax {
             return wp_die( 'You do not have permission.' );
         endif;
         $styleid = (int) $styleid;
-        if ( $styleid ) :
-            $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM {$this->parent_table} WHERE id = %d", $styleid ) );
+        // Flipbox's own rows only: the table is shared with other Oxilab plugins (3.1.3).
+        if ( $styleid && $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM {$this->parent_table} WHERE id = %d AND type = %s", $styleid, 'flip' ) ) ) : // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
             $this->wpdb->query( $this->wpdb->prepare( "DELETE FROM {$this->child_table} WHERE styleid = %d", $styleid ) );
             echo 'done';
         else :
@@ -328,8 +370,9 @@ class Admin_Ajax {
 
         $styleid = (int) $styleid;
 
-        if ( $styleid ) :
-            $st = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->parent_table WHERE id = %d", $styleid ), ARRAY_A );
+        // Flipbox's own rows only (3.1.3).
+        $st = $styleid ? $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM $this->parent_table WHERE id = %d AND type = %s", $styleid, 'flip' ), ARRAY_A ) : null; // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
+        if ( $st ) :
             $c = $this->wpdb->get_results( $this->wpdb->prepare( "SELECT * FROM $this->child_table WHERE styleid = %d ORDER by id ASC", $styleid ), ARRAY_A );
             $filename = 'flipbox-template-' . $styleid . '.json';
             $files = [
@@ -370,18 +413,27 @@ class Admin_Ajax {
             return wp_die( 'You do not have permission.' );
         endif;
 
-        if ( ! is_array( $params ) || $params['style']['type'] != 'flip' ) {
+        if ( ! is_array( $params ) || ! isset( $params['style'] ) || ! is_array( $params['style'] ) || ! isset( $params['style']['type'] ) || 'flip' !== $params['style']['type'] ) {
+            return new \WP_Error( 'file_error', 'Invalid Content In File' );
+        }
+        // The template name becomes a class name: the plugin's own "styleN" names only (3.1.3).
+        $template = \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( isset( $params['style']['style_name'] ) ? $params['style']['style_name'] : '' );
+        if ( '' === $template ) {
             return new \WP_Error( 'file_error', 'Invalid Content In File' );
         }
         $this->active_data();
 
         $style = $params['style'];
-        $child = $params['child'];
-        $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->parent_table} (name, type, style_name, css) VALUES ( %s, %s, %s, %s)", [ $style['name'], $style['type'], $style['style_name'], $style['css'] ] ) );
+        $style['style_name'] = strtolower( $template );
+        $child = isset( $params['child'] ) && is_array( $params['child'] ) ? $params['child'] : [];
+        $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->parent_table} (name, type, style_name, css) VALUES ( %s, %s, %s, %s)", [ isset( $style['name'] ) ? sanitize_text_field( (string) $style['name'] ) : '', 'flip', $style['style_name'], isset( $style['css'] ) ? (string) $style['css'] : '' ] ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
         $redirect_id = $this->wpdb->insert_id;
         if ( $redirect_id > 0 ) :
             foreach ( $child as $value ) {
-                $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, type, files, css) VALUES (%d, %s, %s, %s)", [ $redirect_id, $value['type'], $value['files'], $value['css'] ] ) );
+                if ( ! is_array( $value ) ) {
+                    continue;
+                }
+                $this->wpdb->query( $this->wpdb->prepare( "INSERT INTO {$this->child_table} (styleid, type, files, css) VALUES (%d, %s, %s, %s)", [ $redirect_id, 'flip', isset( $value['files'] ) ? (string) $value['files'] : '', isset( $value['css'] ) ? (string) $value['css'] : '' ] ) ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
             }
         endif;
         $check_import = $this->wpdb->get_row( $this->wpdb->prepare( "SELECT * FROM  $this->import_table WHERE type = %s AND name = %s", 'flip', str_replace( 'style', '', $style['style_name'] ) ), ARRAY_A );
@@ -408,7 +460,9 @@ class Admin_Ajax {
             $this->parent_table = $this->wpdb->prefix . 'oxi_div_style';
             $this->child_table = $this->wpdb->prefix . 'oxi_div_list';
             $this->import_table = $this->wpdb->prefix . 'oxi_div_import';
-            $this->$type( $data, $styleid, $itemid );
+            if ( in_array( $type, self::ACTIONS, true ) ) :
+                $this->$type( $data, $styleid, $itemid );
+            endif;
         endif;
     }
 

@@ -73,6 +73,16 @@ class Style19 extends Admin_Render {
                 </div>
             </div>
         </div>
+        <div class="oxi-addons-tabs-content-tabs" id="oxilab-tabs-id-4">
+            <div class="oxi-addons-col-6">
+                <div class="oxi-addons-content-div">
+                    <div class="oxi-head">
+                        <?php esc_html_e( 'Front', 'oxi-flip-box-plugin' ); ?>
+                    </div>
+                    <p class="oxi-flip-ed-tab-note"><?php esc_html_e( 'This design shows only the item image on the front, so it has no front settings. Set the image in each flip box item.', 'oxi-flip-box-plugin' ); ?></p>
+                </div>
+            </div>
+        </div>
         <div class="oxi-addons-tabs-content-tabs" id="oxilab-tabs-id-3">
             <div class="oxi-addons-col-6">
                 <div class="oxi-addons-content-div">

@@ -27,8 +27,8 @@ it). `widget_text` runs `do_shortcode`.
 
 | Action | Handler | Who |
 | --- | --- | --- |
-| `oxi_flip_box_data` | `Admin_helper::data_process()` → `Admin_Ajax::<functionname>()` ([classes.md](classes.md)) | Nonce `oxi-flip-box-editor`, then the method's own capability check |
-| `oxilab_flip_notice_dissmiss` | `Support_Reviews::notice_dissmiss()` | Nonce only |
+| `oxi_flip_box_data` | `Admin_helper::data_process()` → `Admin_Ajax::<functionname>()`, names in `Admin_Ajax::ACTIONS` only ([classes.md](classes.md)) | Nonce `oxi-flip-box-editor`, then the method's own capability check |
+| `oxilab_flip_notice_dissmiss` | `Support_Reviews::notice_dissmiss()` | Nonce plus `manage_options` (3.1.3) |
 | `oxilab_flip_upgrade_dissmiss` | `Support_Upgrade::ajax_action()` | Nonce plus `manage_options` |
 | `oxiflip_design_css` (also `nopriv`) | `Divi::output_design_css()` | Only registered when the Divi module is on |
 
@@ -53,7 +53,7 @@ setting names and `oxi_flipbox_delete_all_data` (settings.js), `get_shortcode_ex
 | --- | --- | --- |
 | `plugins_loaded` | `index.php` | `init_plugin()` |
 | `init` | `index.php`, `Modules/Gutenberg.php` | Textdomain, block registration |
-| `upgrader_process_complete` | `index.php` | `plugin_upgrade_hook()` (never matches) |
+| `upgrader_process_complete` | `index.php` | `plugin_upgrade_hook()` (fixed in 3.1.3; `init_plugin()` also runs `Flip_Datatase()` once when the stored `oxilab_flip_box_version` differs) |
 | `admin_menu`, `admin_head` | `Menu.php`, `index.php` | Menu; hide an old dashboard page |
 | `admin_enqueue_scripts`, `admin_body_class` | `Includes/Assets.php`, `Account.php` | Admin CSS, body classes |
 | `elementor/editor/*`, `elementor/frontend/*`, `elementor/preview/*`, `elementor/widgets/register` | `Assets.php`, `Modules/Elementor.php` | Elementor |

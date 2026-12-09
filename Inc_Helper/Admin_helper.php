@@ -97,8 +97,8 @@ trait Admin_helper {
     public function has_pro_access() {
         $has_pro = false;
         try {
-            $license = get_option( $this->fixed_data( '6f78696c61625f666c69705f626f785f6c6963656e73655f737461747573' ) );
-            if ( $license === $this->fixed_data( '76616c6964' ) ) :
+            $license = get_option( 'oxilab_flip_box_license_status' );
+            if ( $license === 'valid' ) :
                 $has_pro = true;
             elseif ( function_exists( 'wpkin_fb_v' ) && wpkin_fb_v()->can_use_premium_code() ) :
                 $has_pro = true;
@@ -242,8 +242,8 @@ trait Admin_helper {
                         ?>
 
                         <li class="saadmin-doc"><a target="_blank" rel="noopener noreferrer" href="https://demos.oxilab.dev/flipbox/template/">Demos</a></li>
-                        <li class="saadmin-doc"><a target="_black" href="https://oxilab.dev/docs/flipbox/">Docs</a></li>
-                        <li class="saadmin-doc"><a target="_black" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate-visual-composer/">Support</a></li>
+                        <li class="saadmin-doc"><a target="_blank" rel="noopener noreferrer" href="https://oxilab.dev/docs/flipbox/">Docs</a></li>
+                        <li class="saadmin-doc"><a target="_blank" rel="noopener noreferrer" href="https://wordpress.org/support/plugin/image-hover-effects-ultimate-visual-composer/">Support</a></li>
                         <li class="saadmin-set"><a href="<?php echo esc_url( admin_url( 'admin.php?page=oxi-flip-box-ultimate-settings' ) ); ?>"><span class="dashicons dashicons-admin-generic"></span></a></li>
                     </ul>
                 </nav>
@@ -279,8 +279,8 @@ trait Admin_helper {
      * @since 2.0.0
      */
     public function check_current_tabs( $agr ) {
-        $vs = get_option( $this->fixed_data( '6f78696c61625f666c69705f626f785f6c6963656e73655f737461747573' ) );
-        if ( $vs == $this->fixed_data( '76616c6964' ) || wpkin_fb_v()->can_use_premium_code() ) {
+        $vs = get_option( 'oxilab_flip_box_license_status' );
+        if ( 'valid' === $vs || wpkin_fb_v()->can_use_premium_code() ) {
             return true;
         } else {
             return false;

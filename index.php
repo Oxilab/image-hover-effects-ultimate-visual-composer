@@ -223,6 +223,7 @@ if ( ! class_exists( 'Oxilab_Flipbox' ) ) {
 		 * @return void
 		 */
 		public function init_plugin() {
+			$this->maybe_update_database();
 			new OXI_FLIP_BOX_PLUGINS\Includes\Assets();
 			$this->Shortcode_loader();
 			$this->Public_loader();
@@ -232,6 +233,24 @@ if ( ! class_exists( 'Oxilab_Flipbox' ) ) {
 				$this->User_Admin();
 				$this->User_Reviews();
 			}
+		}
+
+		/**
+		 * Run the table setup once after every update (the stored version is
+		 * compared on the first request with the new code), because the
+		 * upgrader hook checked a key WordPress never sets (audit 2026-12-09).
+		 *
+		 * @since 3.1.3
+		 */
+		public function maybe_update_database() {
+			if ( get_option( 'oxilab_flip_box_version' ) === self::VERSION ) {
+				return;
+			}
+			if ( ! class_exists( '\OXI_FLIP_BOX_PLUGINS\Includes\Installation' ) ) {
+				require_once __DIR__ . '/Includes/Installation.php';
+			}
+			( new \OXI_FLIP_BOX_PLUGINS\Includes\Installation() )->Flip_Datatase();
+			update_option( 'oxilab_flip_box_version', self::VERSION );
 		}
 
 		/**
@@ -279,8 +298,8 @@ if ( ! class_exists( 'Oxilab_Flipbox' ) ) {
 		}
 
 		public function Admin_Filters() {
-			add_filter( $this->fixed_data( '6f78692d666c69702d626f782d706c7567696e2f70726f5f76657273696f6e' ), [ $this, $this->fixed_data( '636865636b5f63757272656e745f74616273' ) ] );
-			add_filter( $this->fixed_data( '6f78692d666c69702d626f782d706c7567696e2f61646d696e5f6d656e75' ), [ $this, $this->fixed_data( '6f78696c61625f61646d696e5f6d656e75' ) ] );
+			add_filter( 'oxi-flip-box-plugin/pro_version', [ $this, 'check_current_tabs' ] );
+			add_filter( 'oxi-flip-box-plugin/admin_menu', [ $this, 'oxilab_admin_menu' ] );
 		}
 
 		public function User_Admin() {

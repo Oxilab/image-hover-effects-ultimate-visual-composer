@@ -65,11 +65,15 @@ class Menu {
 		global $wpdb;
         $styleid = ( ! empty( $_GET['styleid'] ) ? (int) $_GET['styleid'] : '' );
         if ( ! empty( $styleid ) && $styleid > 0 ) :
-            $style = $wpdb->get_row( $wpdb->prepare( 'SELECT style_name FROM ' . $this->parent_table . ' WHERE id = %d ', $styleid ), ARRAY_A );
-            $style = ucfirst( $style['style_name'] );
+            // Flipbox's own rows only (the table is shared with other Oxilab
+            // plugins) and only a known template name (it becomes a class name).
+            $style = $wpdb->get_row( $wpdb->prepare( 'SELECT style_name FROM ' . $this->parent_table . ' WHERE id = %d AND type = %s', $styleid, 'flip' ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- table names come from $wpdb->prefix, values go through prepare().
+            $style = is_array( $style ) ? \OXI_FLIP_BOX_PLUGINS\Page\Public_Render::template( $style['style_name'] ) : '';
             $cls = '\OXI_FLIP_BOX_PLUGINS\Inc\\' . $style;
-            if ( class_exists( $cls ) ) :
+            if ( '' !== $style && class_exists( $cls ) ) :
                 new $cls();
+            else :
+                new Pages\Create();
             endif;
         else :
 			new Pages\Create();

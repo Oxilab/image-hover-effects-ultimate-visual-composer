@@ -24,7 +24,6 @@ class Style24 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -255,7 +254,7 @@ background-size: 100% 100%;
                     display: inline-block;
                     width: 100%;
                     background-color: ' . $styledata[27] . ';
-                    padding: ' . $styledata[141] . 'px ' . $styledata[143] . 'px; ;
+                    padding: ' . $styledata[141] . 'px ' . $styledata[143] . 'px;
                     -webkit-border-radius: ' . $styledata[139] . 'px;
                     -moz-border-radius: ' . $styledata[139] . 'px;
                     -ms-border-radius: ' . $styledata[139] . 'px;

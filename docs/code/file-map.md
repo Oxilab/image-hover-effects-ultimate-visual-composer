@@ -79,7 +79,7 @@ Every folder and file (without `vendor/`, `.git/` and images), and where to make
 | --- | --- |
 | `asset/backend/css/` | Admin CSS ([assets.md](assets.md)) |
 | `asset/backend/js/` | Admin JS: editor, create, home, import, settings, getting started, block, notices, libraries |
-| `asset/backend/js-files/styleN.js` | Per template editor scripts (1 to 28; 29 is missing) |
+| `asset/backend/js-files/styleN.js` | Per template editor scripts (1 to 29; style29.js added in 3.1.3, same fields and classes as Style 20) |
 | `asset/blocks/flipbox/block.json` | Block definition |
 | `asset/frontend/css/` | `style.css` (structure, load guard, click mode), `animation.css`, `flip-boxes.css`, `StyleN.css`, `font-awsome.min.css` |
 | `asset/frontend/js/` | `jquery.js` (scroll-in animations), `waypoints.min.js`, `flip-trigger.js` (click mode) |

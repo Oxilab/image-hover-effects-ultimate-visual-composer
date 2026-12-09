@@ -24,7 +24,6 @@ class Style23 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -193,7 +192,7 @@ background-size: 100% 100%;
                     background-color: ' . $styledata[11] . ';
                     width: ' . $styledata[79] . 'px;
                     height: ' . $styledata[79] . 'px;
-                    webkit-border-radius: ' . $styledata[81] . 'px;
+                    -webkit-border-radius: ' . $styledata[81] . 'px;
                     -moz-border-radius: ' . $styledata[81] . 'px;
                     -ms-border-radius: ' . $styledata[81] . 'px;
                     -o-border-radius: ' . $styledata[81] . 'px;

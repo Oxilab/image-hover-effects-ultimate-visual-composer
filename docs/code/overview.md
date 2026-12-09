@@ -44,9 +44,9 @@ is one card) in the editor, styles it (General, Front, Backend, Custom CSS tabs)
    fatal; see [classes.md](classes.md)).
 2. `Oxilab_Flipbox::__construct()`: constants, activation hook (`Includes\Installation::plugin_activation_hook()`:
    tables, the five default templates in Create New, transient `oxi_flip_box_activation_redirect`), empty
-   deactivation hook, `upgrader_process_complete` → `plugin_upgrade_hook()` (never matches, see
-   [../rules/coding.md](../rules/coding.md)), fires `oxi-flip-box-plugin/before_init`, `init` → textdomain,
-   `plugins_loaded` → `init_plugin()`.
+   deactivation hook, `upgrader_process_complete` → `plugin_upgrade_hook()` (checks the plugin basename since
+   3.1.3), fires `oxi-flip-box-plugin/before_init`, `init` → textdomain, `plugins_loaded` → `init_plugin()`
+   (which first runs `maybe_update_database()`: the table setup once per version).
 3. `init_plugin()`:
    - `new Includes\Assets()` (admin CSS per page, Elementor editor assets)
    - `Shortcode_loader()`: `[oxilab_flip_box]`, `Modules\Visual_Composer`, `Modules\Elementor`, `Modules\Gutenberg`,

@@ -24,7 +24,6 @@ class Style5 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -181,7 +180,6 @@ background-size: 100% 100%;
                     right: 0;
                     bottom: 0;
                     display: block;
-                    background-color: red;
                     background-color: ' . $styledata[15] . ';
                     -webkit-border-radius: ' . $styledata[153] . 'px;
                     -moz-border-radius: ' . $styledata[153] . 'px;

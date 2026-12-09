@@ -59,7 +59,7 @@ class Style11 extends Admin_Render {
 					$this->oxilab_flip_box_admin_col_data( 'flip-col', $this->style[43], 'Item per Rows', 'How many item shows in single Rows' );
 					$this->oxilab_flip_box_admin_number( 'flip-width', $this->style[45], '1', 'Width', 'Give your Filp Width' );
 					$this->oxilab_flip_box_admin_number( 'flip-height', $this->style[47], '1', 'Height', 'Give your Flip Height' );
-					$this->oxilab_flip_box_admin_number( 'flip-border-radius', $this->style[153], '1', 'Border Radius', 'Set your flip Border Radius' );
+					$this->oxilab_flip_box_admin_number( 'flip-border-radius', $this->style[69], '1', 'Border Radius', 'Set your flip Border Radius' );
                     ?>
                                     </div> 
                 <div class="oxi-addons-content-div">
@@ -153,9 +153,9 @@ class Style11 extends Admin_Render {
                         Icon Settings
                     </div>  
                     <?php
-					$this->oxilab_flip_box_admin_number( 'backend-icon-size', $this->style[77], '1', 'Icon Size', 'Set your Icon Font Size' );
+					$this->oxilab_flip_box_admin_number( 'backend-icon-size', $this->style[125], '1', 'Icon Size', 'Set your Icon Font Size' );
 					$this->oxilab_flip_box_admin_color( 'backend-icon-color', $this->style[17], '', 'Icon Color', 'Set your Icon Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-icon-data [class^=\'fa\']' );
-					$this->oxilab_flip_box_admin_number( 'backend-icon-width', $this->style[79], '1', 'Icon width', 'Set your Icon Width and Height Size.' );
+					$this->oxilab_flip_box_admin_number( 'backend-icon-width', $this->style[127], '1', 'Icon width', 'Set your Icon Width and Height Size.' );
 					$this->oxilab_flip_box_admin_number( 'backend-icon-border-bottom', $this->style[105], '1', 'Icon Border Bottom', 'Set your Icon Border Bottom Size.' );
 					$this->oxilab_flip_box_admin_number_double( 'backend-icon-padding-top-bottom', $this->style[129], 'backend-icon-padding-left-right', $this->style[131], 'Icon Padding', 'Set your Icon Padding as Top Bottom and Left Right' );
                     ?>
@@ -166,7 +166,7 @@ class Style11 extends Admin_Render {
                     </div>
                     <?php
 					$this->oxilab_flip_box_admin_number( 'backend-heading-size', $this->style[137], '1', 'Font Size', 'Set your backend Heading Font Size' );
-					$this->oxilab_flip_box_admin_color( 'backend-title-color', $this->style[15], '', ' Title Color', 'Set your Backend title Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-heading' );
+					$this->oxilab_flip_box_admin_color( 'backend-title-color', $this->style[15], '', 'Title Color', 'Set your Backend title Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-heading' );
 					$this->oxilab_flip_box_admin_font_family( 'backend-heading-family', $this->style[139], 'Font Family', 'Give your Prepared Font from our Google Font List' );
 					$this->oxilab_flip_box_admin_font_style( 'backend-heading-style', $this->style[141], 'Font Style', 'Set your Heading Font Style' );
 					$this->oxilab_flip_box_admin_font_weight( 'backend-heading-weight', $this->style[143], 'Font Weight', 'Give your backend Heading Font Weight' );

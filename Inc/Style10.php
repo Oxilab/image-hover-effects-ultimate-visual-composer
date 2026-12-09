@@ -24,7 +24,7 @@ class Style10 extends Admin_Render {
             . ' oxilab-flip-effects |' . sanitize_text_field( $_POST['oxilab-flip-effects'] ) . '|'
             . ' front-background-color |' . sanitize_text_field( $_POST['front-background-color'] ) . '|'
             . ' front-icon-color |' . sanitize_hex_color( $_POST['front-icon-color'] ) . '|'
-            . ' front-icon-background-color|' . sanitize_text_field( $_POST['front-icon-background-color'] ) . '|'
+            . ' front-icon-background-color|' . sanitize_hex_color( isset( $_POST['front-icon-background-color'] ) ? sanitize_text_field( wp_unslash( $_POST['front-icon-background-color'] ) ) : '' ) . '|' // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in Admin_Render::style_data() before register_style() runs.
             . ' front-heading-color |' . sanitize_hex_color( $_POST['front-heading-color'] ) . '|'
             . ' backend-background-color |' . sanitize_text_field( $_POST['backend-background-color'] ) . '|'
             . ' backend-icon-color|' . sanitize_hex_color( $_POST['backend-icon-color'] ) . '|'
@@ -159,7 +159,7 @@ class Style10 extends Admin_Render {
                         General Settings
                     </div>
                     <?php
-                    $this->oxilab_flip_box_admin_color( 'front-background-color', $this->style[5], 'rgba', 'Background Color', 'Set your Front Background Color', ' background-color', '.oxilab-flip-box-' . $this->oxiid . '' );
+                    $this->oxilab_flip_box_admin_color( 'front-background-color', $this->style[5], 'rgba', 'Background Color', 'Set your Front Background Color', 'background-color', '.oxilab-flip-box-' . $this->oxiid . '' );
                     $this->oxilab_flip_box_admin_number_double( 'front-padding-top', $this->style[71], 'front-padding-left', $this->style[73], 'Padding', 'Set your Front Padding as Top Bottom and Left Right' );
                     ?>
                 </div>
@@ -211,9 +211,9 @@ class Style10 extends Admin_Render {
                         Icon Settings
                     </div>
                     <?php
-                    $this->oxilab_flip_box_admin_number( 'backend-icon-size', $this->style[77], '1', 'Icon Size', 'Set your Icon Font Size' );
+                    $this->oxilab_flip_box_admin_number( 'backend-icon-size', $this->style[125], '1', 'Icon Size', 'Set your Icon Font Size' );
                     $this->oxilab_flip_box_admin_color( 'backend-icon-color', $this->style[15], '', 'Icon Color', 'Set your Icon Color', 'color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-icon-data [class^=\'fa\']' );
-                    $this->oxilab_flip_box_admin_number( 'backend-icon-width', $this->style[79], '1', 'Icon width', 'Set your Icon Width and Height Size.' );
+                    $this->oxilab_flip_box_admin_number( 'backend-icon-width', $this->style[127], '1', 'Icon width', 'Set your Icon Width and Height Size.' );
                     $this->oxilab_flip_box_admin_number_double( 'backend-icon-padding-top-bottom', $this->style[129], 'backend-icon-padding-left-right', $this->style[131], 'Icon Padding', 'Set your Icon Padding as Top Bottom and Left Right' );
                     ?>
                 </div>

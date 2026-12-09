@@ -212,7 +212,7 @@ class Style12 extends Admin_Render {
                 . ' backend-background-color |' . sanitize_text_field( $_POST['backend-background-color'] ) . '|'
                 . ' backend-border-color |' . sanitize_hex_color( $_POST['backend-border-color'] ) . '|'
                 . ' backend-title-color |' . sanitize_hex_color( $_POST['backend-title-color'] ) . '|'
-                . ' backend-title-bottom-border-color |' . sanitize_text_field( $_POST['backend-title-bottom-border-color'] ) . '|'
+                . ' backend-title-bottom-border-color |' . sanitize_hex_color( isset( $_POST['backend-title-bottom-border-color'] ) ? sanitize_text_field( wp_unslash( $_POST['backend-title-bottom-border-color'] ) ) : '' ) . '|' // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked in Admin_Render::style_data() before register_style() runs.
                 . ' backend-info-color |' . sanitize_hex_color( $_POST['backend-info-color'] ) . '|'
                 . ' ||'
                 . ' ||'

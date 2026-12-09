@@ -24,7 +24,6 @@ class Style12 extends Public_Render {
 
     public function default_render() {
         $styleid = $this->oxiid;
-        $styledata = explode( '|', $this->dbdata['css'] );
         $styledata = $this->parse_styledata( $this->dbdata['css'] );
         $listdata = $this->child;
         ?>
@@ -44,7 +43,7 @@ class Style12 extends Public_Render {
                         <div class="<?php echo ( $this->admin == 'admin' ) ? 'oxilab-ab-id' : ''; ?>  oxilab-flip-box-body-<?php echo esc_attr( $styleid ); ?> oxilab-flip-box-body-<?php echo esc_attr( $styleid ); ?>-<?php echo esc_attr( $value['id'] ); ?>">
                             <?php
                             if ( $filesdata[11] != '' ) {
-                                echo '<a href="' . esc_url( $filesdata[11] ) . '" target="' . esc_html( $styledata[53] ) . '">';
+                                echo '<a href="' . esc_url( $filesdata[11] ) . '" target="' . esc_attr( $styledata[53] ) . '">';
                             }
                             ?>
                             <div class="oxilab-flip-box-body-absulote">

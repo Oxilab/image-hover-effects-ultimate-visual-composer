@@ -52,8 +52,11 @@ class Installation {
      * @since 1.0.0
      */
     public function plugin_upgrade_hook( $upgrader_object, $options ) {
-        if ( $options['action'] == 'update' && $options['type'] == 'plugin' ) {
-            if ( isset( $options['plugins']['oxi-flip-box-plugin'] ) ) {
+        // $options['plugins'] is a list of plugin basenames (3.1.3: the old check looked for a key that is never set).
+        if ( isset( $options['action'], $options['type'] ) && 'update' === $options['action'] && 'plugin' === $options['type'] ) {
+            $plugins  = isset( $options['plugins'] ) ? (array) $options['plugins'] : [];
+            $basename = defined( 'OXI_FLIP_BOX_BASENAME' ) ? OXI_FLIP_BOX_BASENAME : 'image-hover-effects-ultimate-visual-composer/index.php';
+            if ( in_array( $basename, $plugins, true ) ) {
                 $this->Flip_Datatase();
             }
         }

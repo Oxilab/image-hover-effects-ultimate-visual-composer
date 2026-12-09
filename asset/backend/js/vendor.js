@@ -1,3 +1,35 @@
+/**
+ * Live preview CSS for the flip box editor (3.1.3).
+ *
+ * The template scripts (js-files/styleN.js) used to build a "<style>" string
+ * with the typed value inside and hand it to jQuery, which parses it as
+ * HTML. Now the value only ever becomes the text of a style element. One
+ * element per selector and property, so a long editing session does not
+ * pile up thousands of style elements.
+ *
+ * @param {string} css    The rule, for example ".x{color: red;}".
+ * @param {string} target Container selector, default #oxi-addons-preview-data.
+ */
+window.oxiFlipPreviewCss = function (css, target) {
+    var host = document.querySelector(target || '#oxi-addons-preview-data');
+    if (!host) {
+        return;
+    }
+    var key = String(css).split(':')[0].replace(/\s+/g, ' ').trim();
+    var nodes = host.querySelectorAll('style[data-oxi-preview]');
+    var el = null;
+    for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].getAttribute('data-oxi-preview') === key) {
+            el = nodes[i];
+        }
+    }
+    if (!el) {
+        el = document.createElement('style');
+        el.setAttribute('data-oxi-preview', key);
+        host.appendChild(el);
+    }
+    el.textContent = css;
+};
 jQuery.noConflict();
 (function ($) {
     var WRAPPER = $('#oxi-addons-preview-data').attr('template-wrapper');
@@ -88,7 +120,7 @@ setTimeout(function () {
 
 
 setTimeout(function () {
-    jQuery("<style type='text/css'>.oxi-addons-style-left-preview{background: " + jQuery("#shortcode-addons-2-0-preview").val() + "; } </style>").appendTo(".oxi-addons-style-left-preview");
+    oxiFlipPreviewCss(".oxi-addons-style-left-preview{background: " + jQuery("#shortcode-addons-2-0-preview").val() + "; } ", ".oxi-addons-style-left-preview");
 }, 500);
 
 oxiequalHeight(jQuery(".oxiaddonsoxiequalHeight"));
@@ -107,7 +139,7 @@ setTimeout(function () {
 
 jQuery("#shortcode-addons-2-0-color").on("change", function (e) {
     $input = jQuery(this);
-    jQuery("<style type='text/css'>.oxi-addons-style-left-preview{background: " + $input.val() + "; } </style>").appendTo(".oxi-addons-style-left-preview");
+    oxiFlipPreviewCss(".oxi-addons-style-left-preview{background: " + $input.val() + "; } ", ".oxi-addons-style-left-preview");
     jQuery('#shortcode-addons-2-0-preview').val($input.val());
 });
 
@@ -154,6 +186,6 @@ jQuery(".oxilab-vendor-color").on("change", function () {
     var type = jQuery(this).attr('oxiexporttype');
     var exportid = jQuery(this).attr('oxiexportid');
     if (type !== '' && exportid !== '') {
-        jQuery("<style type='text/css'> " + exportid + "{" + type + ": " + jQuery(this).val() + ";} </style>").appendTo("#oxi-addons-preview-data");
+        oxiFlipPreviewCss(" " + exportid + "{" + type + ": " + jQuery(this).val() + ";} ");
     }
 });

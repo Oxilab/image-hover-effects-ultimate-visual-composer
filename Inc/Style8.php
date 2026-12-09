@@ -58,7 +58,7 @@ class Style8 extends Admin_Render {
             . ' flip-box-image-upload-url-02 {#}|{#}' . sanitize_url( $_POST['flip-box-image-upload-url-02'] ) . '{#}|{#}'
             . ' flip-box-front-icons {#}|{#}' . sanitize_text_field( $_POST['flip-box-front-icons'] ) . '{#}|{#}'
             . ' flip-box-backend-icons {#}|{#}' . sanitize_text_field( $_POST['flip-box-backend-icons'] ) . '{#}|{#}'
-            . ' flip-box-front-title {#}|{#}' . sanitize_text_field( $_POST['flip-box-front-title'] ) . '{#}|{#}';
+            . ' flip-box-front-title {#}|{#}' . $this->admin_special_charecter( isset( $_POST['flip-box-front-title'] ) ? wp_unslash( $_POST['flip-box-front-title'] ) : '' ) . '{#}|{#}'; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked in Admin_Render::child_save(); admin_special_charecter() encodes and runs sanitize_text_field().
         return $data;
     }
 

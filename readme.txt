@@ -192,6 +192,13 @@ Yes. Flipbox has its own WPBakery element. Click Add Element, search for "Flip" 
 = 3.1.3 =
 *Fixed an activation error, "Call to undefined function fs_dynamic_init()", on sites where another plugin loads its own copy of the Freemius library first. Flipbox now loads its licensing library itself when needed.
 *If the licensing library can not load at all because of another plugin, Flipbox now keeps working as the free version and explains the conflict on the Plugins screen and on the Settings page, instead of stopping the site.
+*Security: deleting, cloning, exporting and reordering a flip box, and saving or deleting an item in the editor, now only ever touch Flipbox's own flip box and its own items. The plugin shares its tables with other Oxilab plugins, and before this a user with the Flipbox editing role could reach those rows too.
+*Security: the admin request handler only runs its own actions, the review notice can only be dismissed by an administrator, and a stored template name must be one of the plugin's own templates before it is used.
+*Fixed a page error when a flip box's text contains its own shortcode. It now renders once instead of stopping the page.
+*Fixed the back button link on Style 11, which ended with a stray quote, the whole box link on Style 18, which was never clickable, and the front info padding right on Style 27, which used the left value.
+*Fixed editor fields on Style 10, 11 and 14 (backend icon size and width, flip border radius, backend button font weight) that showed another setting's value and overwrote the real one on every save.
+*Fixed the live preview on Style 29, whose editor script was missing, and the settings that did not update the preview on Style 1, 8, 10, 17 and 26. Every setting of every template now updates the preview as you change it. The preview builds its styles safely and keeps one style rule per setting instead of adding a new one on every change.
+*Fixed the database setup not running after an update, the empty Front tab on Style 19, the Flip Box widget's missing label, and several small editor and CSS slips in the templates.
 
 = 3.1.2 =
 *Security: fixed a stored cross-site scripting issue in the image Alt field of some designs (Style 18, 19, 20, 22, 25 and 29), reported by Wordfence. The Alt text is now always escaped on the page and saved safely, and editor saves check the user's permission.

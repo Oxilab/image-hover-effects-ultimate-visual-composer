@@ -302,7 +302,7 @@ class Style26 extends Admin_Render {
                     <?php
                     $this->oxilab_flip_box_admin_number( 'backend-title-border-width', $this->style[155], '1', 'Border Width', 'Set your Backend Title Bottom Border Width' );
                     $this->oxilab_flip_box_admin_number( 'backend-title-border-height', $this->style[157], '1', 'Border Height', 'Set your Backend Title Bottom Border Height' );
-                    $this->oxilab_flip_box_admin_color( 'backend-title-bottom-border-color', $this->style[7], '', 'Title Bottom Color', 'Set your Backend Title Bottom Border Color', '', '' );
+                    $this->oxilab_flip_box_admin_color( 'backend-title-bottom-border-color', $this->style[7], '', 'Title Bottom Color', 'Set your Backend Title Bottom Border Color', 'background-color', '.oxilab-flip-box-back-' . $this->oxiid . '-data .oxilab-heading .oxilab-span' );
                     ?>
                 </div>
             </div>

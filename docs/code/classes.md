@@ -5,14 +5,15 @@ Checked against the code on 2026-10-16. Templates are in [templates.md](template
 ## Classes\Admin_Ajax
 
 Created by `Admin_helper::data_process()` (action `wp_ajax_oxi_flip_box_data`, nonce `oxi-flip-box-editor`, GET or
-POST) as `new Admin_Ajax($functionname, $rawdata, $styleid, $childid)`; the constructor checks the plugin role, sets
+POST) as `new Admin_Ajax($functionname, $rawdata, $styleid, $childid)`; the constructor checks the plugin role, only
+calls a method named in `Admin_Ajax::ACTIONS` (3.1.3), sets
 the table names and calls `$this->$functionname(...)`. Any method name can be requested, so every method checks
 permission itself.
 
 | Method | Does | Permission |
 | --- | --- | --- |
 | `create_flip` | With a `styleid`: clone that flip box under the new name. Without: create from a design JSON (`plugin` must be `flipbox`). Echoes the editor URL | Plugin role |
-| `shortcode_delete` | Delete a flip box and its items | Plugin role |
+| `shortcode_delete` | Delete a flip box (`type = 'flip'` only) and its items | Plugin role |
 | `get_shortcode_export` | Stream `flipbox-template-<id>.json` (`style`, `child`, `plugin: flipbox`) | Plugin role |
 | `post_json_import` | Insert an imported file as a new flip box (called from the Flip Box page's upload form) | `manage_options` |
 | `shortcode_active` / `shortcode_deactive` | Add a template to / remove it from the Create New list (`oxi_div_import`, `type='flip'` only) | Plugin role |
@@ -45,7 +46,7 @@ unavailable; `Settings::license_state()` sets `unavailable` and the licence card
 
 - `Docs::links()`, `nav_item()`: the "How to use?" dropdown in the plugin menu bar (`howto-menu.css`).
 - `Support_Reviews`: shown 7 days after `oxilab_flip_box_activation_date` until `oxilab_flip_box_nobug`; AJAX
-  `oxilab_flip_notice_dissmiss` (nonce only).
+  `oxilab_flip_notice_dissmiss` (nonce and `manage_options`; values maybe, success, never).
 - `Support_Upgrade`: free sites, 10 days after `oxilab_flip_box_upgrade_date`, only on the plugin's pages; AJAX
   `oxilab_flip_upgrade_dissmiss` (nonce and `manage_options`). Never together with the review notice.
 
@@ -54,7 +55,7 @@ unavailable; `Settings::license_state()` sets `unavailable` and the licence card
 `data_process()`, `verify_request_nonce()`, `User_Reviews()`, `admin_notice()`, `admin_upgrade_notice()`,
 `has_pro_access()`, `upgrade_notice_date()`, `installation_date()`, `oxilab_admin_menu()` (menu bar: Flip Box,
 Create New, Import Templates, "How to use?"; Upgrade on free sites, Demos, Docs, Support, Settings icon),
-`check_current_tabs()` (Pro), `fixed_data()` (hex), `welcome_remove_menus()`.
+`check_current_tabs()` (Pro), `fixed_data()` (hex, no longer used since 3.1.3), `welcome_remove_menus()`.
 
 ## Inc_Helper\Public_Helper, CSS_JS_Loader, Sanitization
 
